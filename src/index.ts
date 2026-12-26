@@ -205,7 +205,7 @@ export class CDM {
     /** Compute keys from context and key  */
     static deriveKeys(encContext: Uint8Array, macContext: Uint8Array, key: Uint8Array): Uint8Array[] {
         const _derive = (session_key: Uint8Array, context: Uint8Array, counter: number) =>
-            cmac(session_key, concatBytes(numberToBytesBE(counter, 1), context));
+            cmac(concatBytes(numberToBytesBE(counter, 1), context), session_key);
 
         const enc_key = _derive(key, encContext, 1);
         const mac_key_server = concatBytes(_derive(key, macContext, 1), _derive(key, macContext, 2));
